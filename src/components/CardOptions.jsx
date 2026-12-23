@@ -55,30 +55,30 @@ const CardOptions = ({
           <legend className="card-options__title">{words.colors}</legend>
           <div className="card-options__colors">
             <CustomColorPicker
-              codeLabel={words.colorCode}
               text={words.textColor}
               handleChange={(textColor) => handleDesignChange({ textColor })}
               color={design.textColor}
+              words={words}
             />
             <CustomColorPicker
-              codeLabel={words.colorCode}
               text={words.cardColor}
               handleChange={(cardColor) => handleDesignChange({ cardColor })}
               color={design.cardColor}
+              words={words}
             />
             <CustomColorPicker
-              codeLabel={words.colorCode}
               text={words.squareColor}
               handleChange={(squareColor) =>
                 handleDesignChange({ squareColor })
               }
               color={design.squareColor}
+              words={words}
             />
             <CustomColorPicker
-              codeLabel={words.colorCode}
               text={words.lineColor}
               handleChange={(lineColor) => handleDesignChange({ lineColor })}
               color={design.lineColor}
+              words={words}
             />
           </div>
         </fieldset>

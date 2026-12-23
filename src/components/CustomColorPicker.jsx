@@ -56,7 +56,46 @@ const ColorCodeInput = ({ color, handleChange, label }) => {
   );
 };
 
-const CustomColorPicker = ({ codeLabel, color, handleChange, text }) => {
+const EyeDropperButton = ({ color, handleChange, label }) => {
+  const handleClick = async () => {
+    try {
+      const { sRGBHex } = await new window.EyeDropper().open();
+
+      handleChange({ ...hexToRgba(sRGBHex), a: color.a });
+    } catch {
+      // Picking was cancelled with Esc
+    }
+  };
+
+  return (
+    <button
+      aria-label={label}
+      className="colorpicker__eyedropper"
+      onClick={handleClick}
+      title={label}
+      type="button"
+    >
+      <svg
+        aria-hidden="true"
+        fill="none"
+        height="24"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+        width="24"
+      >
+        <g transform="rotate(45 12 12)">
+          <path d="M9.5 8V3a2.5 2.5 0 0 1 5 0v5" fill="currentColor" />
+          <path d="M7 8.5h10M9.5 8.5V18l2.5 3.5 2.5-3.5V8.5" />
+        </g>
+      </svg>
+    </button>
+  );
+};
+
+const CustomColorPicker = ({ color, handleChange, text, words }) => {
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
 
   const handleClick = () => {
@@ -85,11 +124,20 @@ const CustomColorPicker = ({ codeLabel, color, handleChange, text }) => {
           <div className="colorpicker__cover" onClick={handleClose} />
           <div className="colorpicker__panel">
             <RgbaColorPicker color={color} onChange={handleChange} />
-            <ColorCodeInput
-              color={color}
-              handleChange={handleChange}
-              label={codeLabel}
-            />
+            <div className="colorpicker__row">
+              <ColorCodeInput
+                color={color}
+                handleChange={handleChange}
+                label={words.colorCode}
+              />
+              {"EyeDropper" in window ? (
+                <EyeDropperButton
+                  color={color}
+                  handleChange={handleChange}
+                  label={words.pickColor}
+                />
+              ) : null}
+            </div>
           </div>
         </div>
       ) : null}

@@ -25,6 +25,7 @@ Made with React and Vite.
 - A page fits 2, 4, 6, 8 or 9 cards and you can print up to 20 pages at once.
 - The title can be any five characters. BINGO is just a suggestion.
 - Colors can be see-through. That's how the stars shine through the squares in the screenshots.
+- In Chrome and Edge on a computer, you can pick a color straight from the picture with the pipette next to the color code.
 - Paper size, margins and background colors are already set for printing. Just keep the scale at 100%.
 - Six cards take only three cuts.
 - A refresh won't lose your cards, but closing the tab starts from zero. The background picture has to be chosen again after a refresh.
