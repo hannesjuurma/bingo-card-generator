@@ -1,35 +1,29 @@
 import "./BingoCard.css";
 
-const BingoCard = ({
-  backgroundColor,
-  backgroundImage,
-  gridBorderColor,
-  gridBackgroundColor,
-  hasEmptySpace,
-  numbers,
-  textColor,
-  title,
-}) => {
+const BingoCard = ({ backgroundImage, design, numbers }) => {
+  const { textColor, cardColor, squareColor, lineColor, title, hasFreeSpace } =
+    design;
+
   return (
     <div
       className="bingo-card"
       style={{
         background: backgroundImage
           ? `url(${backgroundImage}) center center / cover no-repeat`
-          : `rgba(${backgroundColor.r}, ${backgroundColor.g}, ${backgroundColor.b}, ${backgroundColor.a})`,
+          : `rgba(${cardColor.r}, ${cardColor.g}, ${cardColor.b}, ${cardColor.a})`,
         color: `rgba(${textColor.r}, ${textColor.g}, ${textColor.b}, ${textColor.a})`,
       }}
     >
       <BingoGrid
-        backgroundColor={gridBackgroundColor}
-        borderColor={gridBorderColor}
+        backgroundColor={squareColor}
+        borderColor={lineColor}
         modifier="bingo-card__grid--header"
         values={title}
       />
       <BingoGrid
-        backgroundColor={gridBackgroundColor}
-        borderColor={gridBorderColor}
-        hasEmptySpace={hasEmptySpace}
+        backgroundColor={squareColor}
+        borderColor={lineColor}
+        hasFreeSpace={hasFreeSpace}
         modifier="bingo-card__grid--numbers"
         values={numbers}
       />
@@ -42,7 +36,7 @@ const BingoGrid = ({
   borderColor,
   modifier,
   values,
-  hasEmptySpace,
+  hasFreeSpace,
 }) => {
   return (
     <div
@@ -62,7 +56,7 @@ const BingoGrid = ({
             }}
           >
             <span
-              className={index === 12 && hasEmptySpace ? "h-hidden" : undefined}
+              className={index === 12 && hasFreeSpace ? "h-hidden" : undefined}
             >
               {value}
             </span>

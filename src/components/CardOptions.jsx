@@ -15,24 +15,14 @@ const MAX_PAGES = 20;
 const CardOptions = ({
   cardCount,
   cardsPerPage,
-  cardTitle,
-  cardBackgroundColor,
-  cardTextColor,
-  gridBackgroundColor,
-  gridBorderColor,
+  design,
   handleBackgroundChange,
   handleBackgroundRemove,
-  handleCardColorChange,
   handleCardsPerPageChange,
-  handleCardTitleChange,
-  handleCardTextColorChange,
-  handleEmptySpaceChange,
-  handleGridBackgroundColorChange,
-  handleGridBorderColorChange,
+  handleDesignChange,
   handlePageCountChange,
   handleReset,
   hasBackgroundImage,
-  hasEmptySpace,
   pageCount,
   words,
 }) => {
@@ -67,26 +57,28 @@ const CardOptions = ({
             <CustomColorPicker
               codeLabel={words.colorCode}
               text={words.textColor}
-              handleChange={handleCardTextColorChange}
-              color={cardTextColor}
+              handleChange={(textColor) => handleDesignChange({ textColor })}
+              color={design.textColor}
             />
             <CustomColorPicker
               codeLabel={words.colorCode}
               text={words.cardColor}
-              handleChange={handleCardColorChange}
-              color={cardBackgroundColor}
+              handleChange={(cardColor) => handleDesignChange({ cardColor })}
+              color={design.cardColor}
             />
             <CustomColorPicker
               codeLabel={words.colorCode}
               text={words.squareColor}
-              handleChange={handleGridBackgroundColorChange}
-              color={gridBackgroundColor}
+              handleChange={(squareColor) =>
+                handleDesignChange({ squareColor })
+              }
+              color={design.squareColor}
             />
             <CustomColorPicker
               codeLabel={words.colorCode}
               text={words.lineColor}
-              handleChange={handleGridBorderColorChange}
-              color={gridBorderColor}
+              handleChange={(lineColor) => handleDesignChange({ lineColor })}
+              color={design.lineColor}
             />
           </div>
         </fieldset>
@@ -104,15 +96,19 @@ const CardOptions = ({
         <fieldset className="card-options__section">
           <legend className="card-options__title">{words.title}</legend>
           <InputRow
-            values={cardTitle}
-            handleInputChange={handleCardTitleChange}
+            values={design.title}
+            handleInputChange={(index, letter) =>
+              handleDesignChange({ title: design.title.with(index, letter) })
+            }
             label={words.titleLetter}
           />
         </fieldset>
         <Switch
-          checked={hasEmptySpace}
+          checked={design.hasFreeSpace}
           label={words.freeSpace}
-          onChange={handleEmptySpaceChange}
+          onChange={() =>
+            handleDesignChange({ hasFreeSpace: !design.hasFreeSpace })
+          }
         />
       </div>
       <div className="card-options__group card-options__group--actions">

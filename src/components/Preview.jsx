@@ -8,16 +8,11 @@ import { getSquareSize, pageLayouts } from "../utils/pageLayouts";
 import "./Preview.css";
 
 const Preview = ({
-  cardBackgroundColor,
   cardBackgroundImage,
   cards,
   cardsPerPage,
-  cardTextColor,
-  cardTitle,
-  gridBackgroundColor,
-  gridBorderColor,
+  design,
   handleNewNumbers,
-  hasEmptySpace,
   pageCount,
   words,
 }) => {
@@ -62,15 +57,10 @@ const Preview = ({
             .slice(pageIndex * cardsPerPage, (pageIndex + 1) * cardsPerPage)
             .map((numbers, index) => (
               <BingoCard
-                backgroundColor={cardBackgroundColor}
                 backgroundImage={cardBackgroundImage}
-                gridBackgroundColor={gridBackgroundColor}
-                gridBorderColor={gridBorderColor}
-                hasEmptySpace={hasEmptySpace}
+                design={design}
                 key={index}
                 numbers={numbers}
-                textColor={cardTextColor}
-                title={cardTitle}
               />
             ))}
         </div>
