@@ -19,33 +19,29 @@ const Preview = ({
   gridBackgroundColor,
   gridBorderColor,
   hasEmptySpace,
-  title,
 }) => {
   const [cards, setCards] = useState(generateCards);
 
   return (
     <div className="preview">
-      <h2 className="preview__title">{title}</h2>
-      {cards.map((numbers, index) => (
-        <BingoCard
-          backgroundColor={cardBackgroundColor}
-          backgroundImage={cardBackgroundImage}
-          gridBackgroundColor={gridBackgroundColor}
-          gridBorderColor={gridBorderColor}
-          hasEmptySpace={hasEmptySpace}
-          isPrintOnly={index > 0}
-          key={index}
-          numbers={numbers}
-          textColor={cardTextColor}
-          title={cardTitle}
-        />
-      ))}
-      <Button onClick={() => setCards(generateCards())} variant="dark">
-        Generate New
+      <Button onClick={() => setCards(generateCards())} variant="secondary">
+        New numbers for all
       </Button>
-      <Button onClick={() => window.print()} variant="light">
-        Print
-      </Button>
+      <div className="preview__sheet">
+        {cards.map((numbers, index) => (
+          <BingoCard
+            backgroundColor={cardBackgroundColor}
+            backgroundImage={cardBackgroundImage}
+            gridBackgroundColor={gridBackgroundColor}
+            gridBorderColor={gridBorderColor}
+            hasEmptySpace={hasEmptySpace}
+            key={index}
+            numbers={numbers}
+            textColor={cardTextColor}
+            title={cardTitle}
+          />
+        ))}
+      </div>
     </div>
   );
 };

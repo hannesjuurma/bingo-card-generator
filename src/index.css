@@ -1,4 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap");
+
+:root {
+  --color-ink: #12261f;
+  --color-mint: #e3efea;
+  --color-mint-dark: #d0e3db;
+  --color-mat: #1f6b57;
+  --color-mat-line: #3a8170;
+  --color-yellow: #ffd54a;
+  --color-yellow-dark: #f5c52b;
+}
 
 /* http://meyerweb.com/eric/tools/css/reset/
    v2.0 | 20110126
@@ -141,16 +151,18 @@ table {
 body {
   min-height: 100vh;
   margin: 0;
-  font-family: "Lato", sans-serif;
+  font-family: "Rubik", sans-serif;
   line-height: 1;
-  background: rgb(238, 205, 163);
-  background: linear-gradient(
-    0deg,
-    rgba(238, 205, 163, 0.75) 0%,
-    rgba(239, 98, 159, 0.75) 100%
-  );
+  background: #ffffff;
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
 }
 
 code {

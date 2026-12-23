@@ -3,16 +3,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  max-width: 500px;
-  padding: 32px 24px;
-  margin: 24px 0;
-  background-color: #ffffff;
-  box-shadow: 6px 6px 26px rgba(0, 0, 0, 0.2);
-}
-
-.bingo-card.is-print-only {
-  display: none;
+  padding: 0 5.7%;
 }
 
 .bingo-card__grid {
@@ -36,7 +27,7 @@
   justify-content: center;
   align-items: center;
   aspect-ratio: 1;
-  font-size: 24px;
+  font-size: 4cqw;
   font-weight: 700;
 }
 
@@ -53,25 +44,22 @@
   border-bottom: none;
 }
 
-@media screen and (min-width: 548px) {
-  .bingo-card {
-    padding: 48px 32px;
+@media screen {
+  .bingo-card:nth-child(odd) {
+    border-right: 1px dashed #8a9691;
   }
 
-  .bingo-card__square {
-    font-size: 36px;
+  .bingo-card:nth-child(-n + 2) {
+    border-bottom: 1px dashed #8a9691;
   }
 }
 
 @media print {
   .bingo-card {
-    display: flex !important;
     width: calc(50% - 3px);
     max-width: calc(50% - 3px);
     aspect-ratio: 25 / 31;
     padding: 48px 32px;
-    margin: 0;
-    box-shadow: none;
     border: 1px solid #000000;
   }
 

@@ -78,8 +78,8 @@ function App() {
   return (
     <div className="app-container">
       <Header
-        title="1-75 number bingo"
-        description="Create your own custom and randomized 1-75 number bingo cards"
+        title="Bingo card generator"
+        description="Design your cards, print them on A4 and play."
       />
       <CardOptions
         cardTitle={cardTitle}
@@ -106,7 +106,6 @@ function App() {
         gridBackgroundColor={gridBackgroundColor}
         gridBorderColor={gridBorderColor}
         hasEmptySpace={hasEmptySpace}
-        title="Preview"
       />
     </div>
   );

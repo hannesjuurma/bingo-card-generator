@@ -6,14 +6,13 @@ const BingoCard = ({
   gridBorderColor,
   gridBackgroundColor,
   hasEmptySpace,
-  isPrintOnly,
   numbers,
   textColor,
   title,
 }) => {
   return (
     <div
-      className={`bingo-card ${isPrintOnly ? "is-print-only" : ""}`}
+      className="bingo-card"
       style={{
         background: backgroundImage
           ? `url(${backgroundImage}) center center / cover no-repeat`

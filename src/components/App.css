@@ -1,26 +1,20 @@
 .app-container {
-  width: 100%;
-  max-width: 796px;
-  margin: 0 auto;
-  padding: 48px 24px;
+  display: grid;
+  grid-template-areas: "header" "preview" "options";
+  grid-template-columns: minmax(0, 1fr);
 }
 
-@media screen and (min-width: 680px) {
+@media screen and (min-width: 960px) {
   .app-container {
-    padding: 48px;
-  }
-}
-
-@media screen and (min-width: 1024px) {
-  .app-container {
-    padding: 100px 48px;
+    grid-template-areas: "header preview" "options preview";
+    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
   }
 }
 
 @media print {
   .app-container {
-    max-width: none;
-    padding: 0 !important;
-    margin: 0 !important;
+    display: block;
   }
 }

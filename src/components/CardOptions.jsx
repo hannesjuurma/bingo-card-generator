@@ -1,3 +1,4 @@
+import Button from "./Button";
 import CustomColorPicker from "./CustomColorPicker";
 import InputRow from "./InputRow";
 import Switch from "./Switch";
@@ -25,64 +26,53 @@ const CardOptions = ({
   return (
     <div className="card-options">
       <fieldset className="card-options__section">
-        <legend className="card-options__title">Title</legend>
-        <div className="card-options__option">
-          <InputRow
-            values={cardTitle}
-            handleInputChange={handleCardTitleChange}
-          />
-        </div>
-      </fieldset>
-      <fieldset className="card-options__section">
-        <legend className="card-options__title">Card customizations</legend>
-        <div className="card-options__option">
+        <legend className="card-options__title">Colors</legend>
+        <div className="card-options__colors">
           <CustomColorPicker
-            text="Text color"
+            text="Text"
             handleChange={handleCardTextColorChange}
             color={cardTextColor}
           />
-        </div>
-        <div className="card-options__option">
           <CustomColorPicker
-            text="Background color"
+            text="Card"
             handleChange={handleCardColorChange}
             color={cardBackgroundColor}
           />
-          <div className="card-options__separator">or</div>
-          <UploadField
-            hasImage={hasBackgroundImage}
-            onChange={handleBackgroundChange}
-            onRemove={handleBackgroundRemove}
-          />
-        </div>
-      </fieldset>
-      <fieldset className="card-options__section">
-        <legend className="card-options__title">Grid customizations</legend>
-        <div className="card-options__option">
           <CustomColorPicker
-            text="Background color"
+            text="Squares"
             handleChange={handleGridBackgroundColorChange}
             color={gridBackgroundColor}
           />
-        </div>
-        <div className="card-options__option">
           <CustomColorPicker
-            text="Border color"
+            text="Lines"
             handleChange={handleGridBorderColorChange}
             color={gridBorderColor}
           />
         </div>
       </fieldset>
       <fieldset className="card-options__section">
-        <legend className="card-options__title">Free space</legend>
-        <div className="card-options__option">
-          <Switch
-            checked={hasEmptySpace}
-            label="Free space in the middle"
-            onChange={handleEmptySpaceChange}
-          />
-        </div>
+        <legend className="card-options__title">Background picture</legend>
+        <UploadField
+          hasImage={hasBackgroundImage}
+          onChange={handleBackgroundChange}
+          onRemove={handleBackgroundRemove}
+        />
       </fieldset>
+      <fieldset className="card-options__section">
+        <legend className="card-options__title">Title</legend>
+        <InputRow
+          values={cardTitle}
+          handleInputChange={handleCardTitleChange}
+        />
+      </fieldset>
+      <Switch
+        checked={hasEmptySpace}
+        label="Free space in the middle"
+        onChange={handleEmptySpaceChange}
+      />
+      <Button onClick={() => window.print()} variant="primary">
+        Print cards
+      </Button>
     </div>
   );
 };
