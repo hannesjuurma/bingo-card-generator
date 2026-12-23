@@ -8,9 +8,9 @@ Made with React and Vite.
 
 ## Screenshots
 
-|                                                                     On screen                                                                     |                                                         On paper                                                         |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------: |
-| <img src="screenshots/computer.jpg" width="400" alt="Card options on the left and a page of six cards with smiling stars on a green cutting mat"> | <img src="screenshots/paper.jpg" width="400" alt="A printed page with six cards and thin dashed cut lines between them"> |
+|                                                                     On screen                                                                     |                                                         On paper                                                          |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------: |
+| <img src="screenshots/computer.jpg" width="400" alt="Card options on the left and a page of six cards with smiling stars on a green cutting mat"> | <img src="screenshots/paper.jpg" width="400" alt="A printed page with six cards, a white edge and thin dashed cut lines"> |
 
 ## How our bingo night goes
 
@@ -26,8 +26,9 @@ Made with React and Vite.
 - The title can be any five characters. BINGO is just a suggestion.
 - Colors can be see-through. That's how the stars shine through the squares in the screenshots.
 - In Chrome and Edge on a computer, you can pick a color straight from the picture with the pipette next to the color code.
-- Paper size, margins and background colors are already set for printing. Just keep the scale at 100%.
-- Six cards take only three cuts.
+- Margins and background colors are already set for printing. Just check that the print window says A4 and keep the scale at 100%.
+- Printed pages get a 10 mm white edge, because most printers can't reach the edge of the paper. The cut lines show where to trim it.
+- Six cards take seven cuts: three between the cards and four around them.
 - A refresh won't lose your cards, but closing the tab starts from zero. The background picture has to be chosen again after a refresh.
 - Dark cards look cool, but your printer's ink will notice.
 
