@@ -2,8 +2,14 @@ import { useState } from "react";
 
 import BingoCard from "./BingoCard";
 import Button from "./Button";
+import { generateBingoNumbers } from "../utils/bingoNumbers";
 
 import "./Preview.css";
+
+const CARD_COUNT = 4;
+
+const generateCards = () =>
+  [...Array(CARD_COUNT)].map(() => generateBingoNumbers());
 
 const Preview = ({
   cardBackgroundColor,
@@ -15,29 +21,26 @@ const Preview = ({
   hasEmptySpace,
   title,
 }) => {
-  const [counter, setCounter] = useState(0); // Used to re-render bingo card numbers
+  const [cards, setCards] = useState(generateCards);
 
   return (
     <div className="preview">
       <h2 className="preview__title">{title}</h2>
-      {[...Array(4)].map((value, index) => (
+      {cards.map((numbers, index) => (
         <BingoCard
           backgroundColor={cardBackgroundColor}
           backgroundImage={cardBackgroundImage}
-          counter={counter}
           gridBackgroundColor={gridBackgroundColor}
           gridBorderColor={gridBorderColor}
           hasEmptySpace={hasEmptySpace}
           isPrintOnly={index > 0}
           key={index}
+          numbers={numbers}
           textColor={cardTextColor}
           title={cardTitle}
         />
       ))}
-      <Button
-        onClick={() => setCounter((counter) => counter + 1)}
-        variant="dark"
-      >
+      <Button onClick={() => setCards(generateCards())} variant="dark">
         Generate New
       </Button>
       <Button onClick={() => window.print()} variant="light">
