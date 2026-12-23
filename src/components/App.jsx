@@ -1,28 +1,10 @@
 import { useState } from "react";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
 
 import Header from "./Header";
 import Preview from "./Preview";
 import CardOptions from "./CardOptions";
 
 import "./App.css";
-
-const theme = createTheme({
-  palette: {
-    dark: {
-      light: "#292929",
-      main: "#000000",
-      dark: "#121212",
-      contrastText: "#ffffff",
-    },
-    light: {
-      light: "#f2f2f2",
-      main: "#ffffff",
-      dark: "#f9f9f9",
-      contrastText: "#000000",
-    },
-  },
-});
 
 function App() {
   const [cardBackgroundColor, setCardBackgroundColor] = useState({
@@ -88,39 +70,37 @@ function App() {
   };
 
   return (
-    <ThemeProvider theme={theme}>
-      <div className="app-container">
-        <Header
-          title="1-75 number bingo"
-          description="Create your own custom and randomized 1-75 number bingo cards"
-        />
-        <CardOptions
-          cardTitle={cardTitle}
-          cardBackgroundColor={cardBackgroundColor}
-          cardTextColor={cardTextColor}
-          gridBackgroundColor={gridBackgroundColor}
-          gridBorderColor={gridBorderColor}
-          handleBackgroundChange={updateCardBackgroundImage}
-          handleCardColorChange={updateCardBackgroundColor}
-          handleCardTitleChange={updateCardTitle}
-          handleCardTextColorChange={updateCardTextColor}
-          handleEmptySpaceChange={toggleEmptySpace}
-          handleGridBackgroundColorChange={updateGridBackgroundColor}
-          handleGridBorderColorChange={updateGridBorderColor}
-          hasEmptySpace={hasEmptySpace}
-        />
-        <Preview
-          cardBackgroundColor={cardBackgroundColor}
-          cardBackgroundImage={cardBackgroundImage}
-          cardTextColor={cardTextColor}
-          cardTitle={cardTitle}
-          gridBackgroundColor={gridBackgroundColor}
-          gridBorderColor={gridBorderColor}
-          hasEmptySpace={hasEmptySpace}
-          title="Preview"
-        />
-      </div>
-    </ThemeProvider>
+    <div className="app-container">
+      <Header
+        title="1-75 number bingo"
+        description="Create your own custom and randomized 1-75 number bingo cards"
+      />
+      <CardOptions
+        cardTitle={cardTitle}
+        cardBackgroundColor={cardBackgroundColor}
+        cardTextColor={cardTextColor}
+        gridBackgroundColor={gridBackgroundColor}
+        gridBorderColor={gridBorderColor}
+        handleBackgroundChange={updateCardBackgroundImage}
+        handleCardColorChange={updateCardBackgroundColor}
+        handleCardTitleChange={updateCardTitle}
+        handleCardTextColorChange={updateCardTextColor}
+        handleEmptySpaceChange={toggleEmptySpace}
+        handleGridBackgroundColorChange={updateGridBackgroundColor}
+        handleGridBorderColorChange={updateGridBorderColor}
+        hasEmptySpace={hasEmptySpace}
+      />
+      <Preview
+        cardBackgroundColor={cardBackgroundColor}
+        cardBackgroundImage={cardBackgroundImage}
+        cardTextColor={cardTextColor}
+        cardTitle={cardTitle}
+        gridBackgroundColor={gridBackgroundColor}
+        gridBorderColor={gridBorderColor}
+        hasEmptySpace={hasEmptySpace}
+        title="Preview"
+      />
+    </div>
   );
 }
 

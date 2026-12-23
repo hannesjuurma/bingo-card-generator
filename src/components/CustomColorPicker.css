@@ -72,8 +72,3 @@
   font-size: 16px;
   text-align: center;
 }
-
-.colorpicker__code:focus {
-  outline: 2px solid #000000;
-  outline-offset: -1px;
-}

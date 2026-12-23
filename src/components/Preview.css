@@ -9,7 +9,7 @@
   font-weight: 700;
 }
 
-.preview__button + .preview__button {
+.preview .button + .button {
   margin-top: 16px;
 }
 
@@ -23,9 +23,5 @@
 
   .preview__title {
     display: none;
-  }
-
-  .preview__button {
-    display: none !important;
   }
 }

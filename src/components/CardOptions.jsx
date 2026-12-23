@@ -1,8 +1,6 @@
-import Switch from "@mui/material/Switch";
-import FormControlLabel from "@mui/material/FormControlLabel";
-
 import CustomColorPicker from "./CustomColorPicker";
 import InputRow from "./InputRow";
+import Switch from "./Switch";
 import UploadField from "./UploadField";
 
 import "./CardOptions.css";
@@ -72,18 +70,10 @@ const CardOptions = ({
       <fieldset className="card-options__section">
         <legend className="card-options__title">Empty space</legend>
         <div className="card-options__option">
-          <FormControlLabel
-            control={
-              <Switch
-                color="dark"
-                checked={hasEmptySpace}
-                onChange={handleEmptySpaceChange}
-              />
-            }
+          <Switch
+            checked={hasEmptySpace}
             label="Include a empty square"
-            sx={{
-              fontFamily: "Lato",
-            }}
+            onChange={handleEmptySpaceChange}
           />
         </div>
       </fieldset>

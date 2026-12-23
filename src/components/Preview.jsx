@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Button from "@mui/material/Button";
 
 import BingoCard from "./BingoCard";
+import Button from "./Button";
 
 import "./Preview.css";
 
@@ -35,19 +35,12 @@ const Preview = ({
         />
       ))}
       <Button
-        className="preview__button"
-        color="dark"
         onClick={() => setCounter((counter) => counter + 1)}
-        variant="contained"
+        variant="dark"
       >
         Generate New
       </Button>
-      <Button
-        className="preview__button"
-        color="light"
-        onClick={() => window.print()}
-        variant="contained"
-      >
+      <Button onClick={() => window.print()} variant="light">
         Print
       </Button>
     </div>
