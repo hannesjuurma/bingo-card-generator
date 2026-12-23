@@ -4,6 +4,7 @@ import Header from "./Header";
 import Preview from "./Preview";
 import CardOptions from "./CardOptions";
 import { generateCards } from "../utils/bingoNumbers";
+import { shrinkImage } from "../utils/shrinkImage";
 import { useLocalState, useSessionState } from "../utils/useStoredState";
 import { WORDS } from "../utils/words";
 
@@ -65,11 +66,11 @@ function App() {
     setDesign({ ...design, ...change });
   };
 
-  const updateCardBackgroundImage = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      URL.revokeObjectURL(cardBackgroundImage);
-      setCardBackgroundImage(URL.createObjectURL(e.target.files[0]));
-    }
+  const updateCardBackgroundImage = async (e) => {
+    const image = await shrinkImage(e.target.files[0]);
+
+    URL.revokeObjectURL(cardBackgroundImage);
+    setCardBackgroundImage(URL.createObjectURL(image));
   };
 
   const removeCardBackgroundImage = () => {
