@@ -26,28 +26,28 @@ const theme = createTheme({
 
 function App() {
   const [cardBackgroundColor, setCardBackgroundColor] = useState({
-    r: "255",
-    g: "255",
-    b: "255",
-    a: "1",
+    r: 255,
+    g: 255,
+    b: 255,
+    a: 1,
   });
   const [gridBackgroundColor, setGridBackgroundColor] = useState({
-    r: "255",
-    g: "255",
-    b: "255",
-    a: "1",
+    r: 255,
+    g: 255,
+    b: 255,
+    a: 1,
   });
   const [cardTextColor, setCardTextColor] = useState({
-    r: "0",
-    g: "0",
-    b: "0",
-    a: "1",
+    r: 0,
+    g: 0,
+    b: 0,
+    a: 1,
   });
   const [gridBorderColor, setGridBorderColor] = useState({
-    r: "0",
-    g: "0",
-    b: "0",
-    a: "1",
+    r: 0,
+    g: 0,
+    b: 0,
+    a: 1,
   });
   const [cardBackgroundImage, setCardBackgroundImage] = useState(false);
   const [cardTitle, setCardTitle] = useState(["B", "I", "N", "G", "O"]);
@@ -66,19 +66,19 @@ function App() {
   };
 
   const updateCardBackgroundColor = (color) => {
-    setCardBackgroundColor(color.rgb);
+    setCardBackgroundColor(color);
   };
 
   const updateCardTextColor = (color) => {
-    setCardTextColor(color.rgb);
+    setCardTextColor(color);
   };
 
   const updateGridBackgroundColor = (color) => {
-    setGridBackgroundColor(color.rgb);
+    setGridBackgroundColor(color);
   };
 
   const updateGridBorderColor = (color) => {
-    setGridBorderColor(color.rgb);
+    setGridBorderColor(color);
   };
 
   const updateCardBackgroundImage = (e) => {

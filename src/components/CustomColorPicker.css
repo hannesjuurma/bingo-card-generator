@@ -50,3 +50,30 @@
   right: 0;
   bottom: 0;
 }
+
+.colorpicker__panel {
+  position: relative;
+  width: 224px;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.colorpicker__code {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: 1px solid #949494;
+  border-radius: 4px;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+.colorpicker__code:focus {
+  outline: 2px solid #000000;
+  outline-offset: -1px;
+}
