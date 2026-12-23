@@ -1,12 +1,28 @@
 .bingo-card {
   --mm: calc(100cqw / var(--page-width));
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin: -1px 0 0 -1px;
-  border-top: 1px dashed #8a9691;
-  border-left: 1px dashed #8a9691;
+}
+
+.bingo-card::before,
+.bingo-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+}
+
+.bingo-card::before {
+  right: 0;
+  border-top: 1px dashed var(--color-cut-line);
+}
+
+.bingo-card::after {
+  bottom: 0;
+  border-left: 1px dashed var(--color-cut-line);
 }
 
 .bingo-card__grid {
@@ -50,5 +66,15 @@
 @media print {
   .bingo-card {
     --mm: 1mm;
+  }
+
+  .bingo-card::before {
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+  }
+
+  .bingo-card::after {
+    transform: scaleX(0.4);
+    transform-origin: right;
   }
 }
