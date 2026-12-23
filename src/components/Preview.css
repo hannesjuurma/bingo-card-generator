@@ -28,6 +28,12 @@
   color: #ffffff;
 }
 
+.preview__note {
+  color: #ffffff;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .preview__sheet {
   display: grid;
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
@@ -40,8 +46,8 @@
 @media screen {
   .preview__sheet {
     width: 100%;
-    max-width: calc(var(--page-width) * 3px);
-    aspect-ratio: var(--page-width) / var(--page-height);
+    max-width: calc(var(--cards-width) * 3px);
+    aspect-ratio: var(--cards-width) / var(--cards-height);
     container-type: inline-size;
   }
 
@@ -61,8 +67,8 @@
 
   .preview__sheet {
     max-width: min(
-      var(--page-width) * 3px,
-      (100vh - 152px) * var(--page-width) / var(--page-height)
+      var(--cards-width) * 3px,
+      (100vh - 200px) * var(--cards-width) / var(--cards-height)
     );
   }
 }
@@ -74,16 +80,44 @@
     background: none;
   }
 
-  .preview__toolbar {
+  .preview__toolbar,
+  .preview__note {
     display: none;
   }
 
   .preview__sheet {
-    width: calc(var(--page-width) * 1mm);
-    height: calc(var(--page-height) * 1mm);
+    position: relative;
+    box-sizing: content-box;
+    overflow: visible;
+    width: calc(var(--cards-width) * 1mm);
+    height: calc(var(--cards-height) * 1mm);
+    border: calc(var(--page-margin) * 1mm) solid #ffffff;
   }
 
-  .preview__sheet:not(:last-child) {
-    break-after: page;
+  .preview__sheet + .preview__sheet {
+    break-before: page;
+  }
+
+  .preview__sheet::before,
+  .preview__sheet::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+  }
+
+  .preview__sheet::before {
+    left: 0;
+    border-bottom: 1px dashed var(--color-cut-line);
+    transform: scaleY(0.4);
+    transform-origin: bottom;
+  }
+
+  .preview__sheet::after {
+    top: 0;
+    border-right: 1px dashed var(--color-cut-line);
+    transform: scaleX(0.4);
+    transform-origin: right;
   }
 }

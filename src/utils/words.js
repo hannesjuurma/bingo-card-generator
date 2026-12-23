@@ -8,6 +8,8 @@ export const WORDS = {
     page: (current, count) => `Leht ${current}/${count}`,
     previousPage: "Eelmine leht",
     nextPage: "Järgmine leht",
+    whiteEdge: (mm) =>
+      `Prinditud lehele jääb ${mm} mm valge äär, sest enamik printereid servani ei ulatu.`,
     cardsPerPage: "Kaarte lehel",
     pages: "Lehti",
     fewerPages: "Üks leht vähem",
@@ -35,6 +37,8 @@ export const WORDS = {
     page: (current, count) => `Page ${current} of ${count}`,
     previousPage: "Previous page",
     nextPage: "Next page",
+    whiteEdge: (mm) =>
+      `Printed pages get a ${mm} mm white edge, because most printers can't reach the edge.`,
     cardsPerPage: "Cards per page",
     pages: "Pages",
     fewerPages: "One page less",

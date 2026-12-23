@@ -3,7 +3,11 @@ import { useState } from "react";
 import BingoCard from "./BingoCard";
 import Button from "./Button";
 import Stepper from "./Stepper";
-import { getSquareSize, pageLayouts } from "../utils/pageLayouts";
+import {
+  getSquareSize,
+  PAGE_MARGIN_MM,
+  pageLayouts,
+} from "../utils/pageLayouts";
 
 import "./Preview.css";
 
@@ -48,8 +52,9 @@ const Preview = ({
           style={{
             "--columns": layout.columns,
             "--rows": layout.rows,
-            "--page-width": layout.width,
-            "--page-height": layout.height,
+            "--cards-width": layout.width - PAGE_MARGIN_MM * 2,
+            "--cards-height": layout.height - PAGE_MARGIN_MM * 2,
+            "--page-margin": PAGE_MARGIN_MM,
             "--square-size": getSquareSize(layout),
           }}
         >
@@ -65,6 +70,7 @@ const Preview = ({
             ))}
         </div>
       ))}
+      <p className="preview__note">{words.whiteEdge(PAGE_MARGIN_MM)}</p>
     </div>
   );
 };

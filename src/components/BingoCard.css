@@ -1,5 +1,5 @@
 .bingo-card {
-  --mm: calc(100cqw / var(--page-width));
+  --mm: calc(100cqw / var(--cards-width));
   position: relative;
   display: flex;
   flex-direction: column;
