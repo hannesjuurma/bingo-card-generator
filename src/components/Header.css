@@ -1,6 +1,6 @@
 .header {
   grid-area: header;
-  padding: 28px 20px 24px;
+  padding: 32px 16px 24px;
 }
 
 .header__title {
@@ -10,14 +10,14 @@
 }
 
 .header__description {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 18px;
   line-height: 1.4;
 }
 
 @media screen and (min-width: 960px) {
   .header {
-    padding: 36px 32px 0;
+    padding: 40px 32px 32px;
   }
 
   .header__title {

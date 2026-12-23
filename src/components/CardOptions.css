@@ -1,9 +1,23 @@
 .card-options {
   grid-area: options;
+  padding: 0 16px;
+}
+
+.card-options__group {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  padding: 28px 20px;
+  gap: 32px;
+  padding: 32px 0;
+}
+
+.card-options__group + .card-options__group {
+  border-top: 1px solid var(--color-divider);
+}
+
+.card-options__group--actions {
+  gap: 8px;
+  padding: 24px 0 16px;
+  background: #ffffff;
 }
 
 .card-options__section {
@@ -11,7 +25,7 @@
 }
 
 .card-options__title {
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   font-size: 18px;
   font-weight: 700;
 }
@@ -34,7 +48,16 @@
 
 @media screen and (min-width: 960px) {
   .card-options {
-    padding: 28px 32px 36px;
+    padding: 0 32px;
+  }
+
+  .card-options__group {
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .card-options__group--actions {
+    position: sticky;
+    bottom: 0;
   }
 }
 
