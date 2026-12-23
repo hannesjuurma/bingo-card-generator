@@ -30,6 +30,7 @@ const CardOptions = ({
   handleGridBackgroundColorChange,
   handleGridBorderColorChange,
   handlePageCountChange,
+  handleReset,
   hasBackgroundImage,
   hasEmptySpace,
   pageCount,
@@ -103,6 +104,9 @@ const CardOptions = ({
       />
       <Button onClick={() => window.print()} variant="primary">
         Print {cardCount} cards
+      </Button>
+      <Button onClick={handleReset} variant="text">
+        Reset design
       </Button>
     </div>
   );

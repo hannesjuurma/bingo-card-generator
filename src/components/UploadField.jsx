@@ -1,14 +1,15 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import "./UploadField.css";
 
 const UploadField = ({ hasImage, onChange, onRemove }) => {
   const inputRef = useRef(null);
 
-  const handleRemove = () => {
-    inputRef.current.value = "";
-    onRemove();
-  };
+  useEffect(() => {
+    if (!hasImage) {
+      inputRef.current.value = "";
+    }
+  }, [hasImage]);
 
   return (
     <div className="upload-field">
@@ -23,7 +24,7 @@ const UploadField = ({ hasImage, onChange, onRemove }) => {
         <button
           aria-label="Remove image"
           className="upload__remove"
-          onClick={handleRemove}
+          onClick={onRemove}
           title="Remove image"
           type="button"
         >

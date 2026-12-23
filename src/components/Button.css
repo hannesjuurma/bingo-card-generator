@@ -28,6 +28,14 @@
   background: var(--color-mint-dark);
 }
 
+.button--text {
+  background: none;
+}
+
+.button--text:hover {
+  background: var(--color-mint);
+}
+
 @media print {
   .button {
     display: none;

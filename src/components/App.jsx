@@ -4,40 +4,46 @@ import Header from "./Header";
 import Preview from "./Preview";
 import CardOptions from "./CardOptions";
 import { generateCards } from "../utils/bingoNumbers";
+import { useSessionState } from "../utils/useSessionState";
 
 import "./App.css";
 
+const BLACK = { r: 0, g: 0, b: 0, a: 1 };
+const WHITE = { r: 255, g: 255, b: 255, a: 1 };
+const DEFAULT_TITLE = ["B", "I", "N", "G", "O"];
+const DEFAULT_CARDS_PER_PAGE = 6;
+
 function App() {
-  const [cardBackgroundColor, setCardBackgroundColor] = useState({
-    r: 255,
-    g: 255,
-    b: 255,
-    a: 1,
-  });
-  const [gridBackgroundColor, setGridBackgroundColor] = useState({
-    r: 255,
-    g: 255,
-    b: 255,
-    a: 1,
-  });
-  const [cardTextColor, setCardTextColor] = useState({
-    r: 0,
-    g: 0,
-    b: 0,
-    a: 1,
-  });
-  const [gridBorderColor, setGridBorderColor] = useState({
-    r: 0,
-    g: 0,
-    b: 0,
-    a: 1,
-  });
+  const [cardBackgroundColor, setCardBackgroundColor] = useSessionState(
+    "cardBackgroundColor",
+    WHITE,
+  );
+  const [gridBackgroundColor, setGridBackgroundColor] = useSessionState(
+    "gridBackgroundColor",
+    WHITE,
+  );
+  const [cardTextColor, setCardTextColor] = useSessionState(
+    "cardTextColor",
+    BLACK,
+  );
+  const [gridBorderColor, setGridBorderColor] = useSessionState(
+    "gridBorderColor",
+    BLACK,
+  );
   const [cardBackgroundImage, setCardBackgroundImage] = useState(false);
-  const [cardTitle, setCardTitle] = useState(["B", "I", "N", "G", "O"]);
-  const [hasEmptySpace, setHasEmptySpace] = useState(false);
-  const [cardsPerPage, setCardsPerPage] = useState(6);
-  const [pageCount, setPageCount] = useState(1);
-  const [cards, setCards] = useState(() => generateCards(6));
+  const [cardTitle, setCardTitle] = useSessionState("cardTitle", DEFAULT_TITLE);
+  const [hasEmptySpace, setHasEmptySpace] = useSessionState(
+    "hasEmptySpace",
+    false,
+  );
+  const [cardsPerPage, setCardsPerPage] = useSessionState(
+    "cardsPerPage",
+    DEFAULT_CARDS_PER_PAGE,
+  );
+  const [pageCount, setPageCount] = useSessionState("pageCount", 1);
+  const [cards, setCards] = useSessionState("cards", () =>
+    generateCards(DEFAULT_CARDS_PER_PAGE),
+  );
 
   const updateCardCount = (newCount) => {
     const missingCount = Math.max(newCount - cards.length, 0);
@@ -99,6 +105,16 @@ function App() {
     setCardBackgroundImage(false);
   };
 
+  const resetDesign = () => {
+    setCardBackgroundColor(WHITE);
+    setGridBackgroundColor(WHITE);
+    setCardTextColor(BLACK);
+    setGridBorderColor(BLACK);
+    setCardTitle(DEFAULT_TITLE);
+    setHasEmptySpace(false);
+    removeCardBackgroundImage();
+  };
+
   return (
     <div className="app-container">
       <Header
@@ -123,6 +139,7 @@ function App() {
         handleGridBackgroundColorChange={updateGridBackgroundColor}
         handleGridBorderColorChange={updateGridBorderColor}
         handlePageCountChange={updatePageCount}
+        handleReset={resetDesign}
         hasBackgroundImage={Boolean(cardBackgroundImage)}
         hasEmptySpace={hasEmptySpace}
         pageCount={pageCount}
