@@ -6,5 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     open: true, // Open the browser on npm start
+    host: true, // Listen on the local network so other devices can connect
   },
 });
