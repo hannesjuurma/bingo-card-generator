@@ -6,6 +6,7 @@ const InputRow = ({ values, handleInputChange }) => {
       {values.map((value, index) => {
         return (
           <input
+            aria-label={`Title letter ${index + 1}`}
             className="input-row__input"
             type="text"
             maxLength="1"

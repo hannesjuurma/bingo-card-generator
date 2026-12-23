@@ -71,7 +71,6 @@ const BingoCard = ({
 
   return (
     <div
-      isPrintOnly
       className={`bingo-card ${isPrintOnly ? "is-print-only" : ""}`}
       style={{
         background: backgroundImage

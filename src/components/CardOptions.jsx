@@ -74,11 +74,11 @@ const CardOptions = ({
         </div>
       </fieldset>
       <fieldset className="card-options__section">
-        <legend className="card-options__title">Empty space</legend>
+        <legend className="card-options__title">Free space</legend>
         <div className="card-options__option">
           <Switch
             checked={hasEmptySpace}
-            label="Include a empty square"
+            label="Free space in the middle"
             onChange={handleEmptySpaceChange}
           />
         </div>
