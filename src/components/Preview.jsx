@@ -19,6 +19,7 @@ const Preview = ({
   handleNewNumbers,
   hasEmptySpace,
   pageCount,
+  words,
 }) => {
   const [selectedPage, setSelectedPage] = useState(1);
 
@@ -33,16 +34,16 @@ const Preview = ({
         {pageCount > 1 ? (
           <Stepper
             icons={["‹", "›"]}
-            labels={["Previous page", "Next page"]}
+            labels={[words.previousPage, words.nextPage]}
             max={pageCount}
             onChange={setSelectedPage}
             value={currentPage}
           >
-            Page {currentPage} of {pageCount}
+            {words.page(currentPage, pageCount)}
           </Stepper>
         ) : null}
         <Button onClick={handleNewNumbers} variant="secondary">
-          New numbers for all
+          {words.newNumbers}
         </Button>
       </div>
       {[...Array(pageCount)].map((value, pageIndex) => (

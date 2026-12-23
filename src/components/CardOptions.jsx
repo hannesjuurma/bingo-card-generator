@@ -34,12 +34,13 @@ const CardOptions = ({
   hasBackgroundImage,
   hasEmptySpace,
   pageCount,
+  words,
 }) => {
   return (
     <div className="card-options">
       <div className="card-options__group">
         <fieldset className="card-options__section">
-          <legend className="card-options__title">Cards per page</legend>
+          <legend className="card-options__title">{words.cardsPerPage}</legend>
           <ButtonGroup
             onChange={handleCardsPerPageChange}
             options={CARDS_PER_PAGE_OPTIONS}
@@ -47,10 +48,10 @@ const CardOptions = ({
           />
         </fieldset>
         <div className="card-options__row">
-          <span className="card-options__title">Pages</span>
+          <span className="card-options__title">{words.pages}</span>
           <Stepper
             icons={["−", "+"]}
-            labels={["One page less", "One page more"]}
+            labels={[words.fewerPages, words.morePages]}
             max={MAX_PAGES}
             onChange={handlePageCountChange}
             value={pageCount}
@@ -61,57 +62,65 @@ const CardOptions = ({
       </div>
       <div className="card-options__group">
         <fieldset className="card-options__section">
-          <legend className="card-options__title">Colors</legend>
+          <legend className="card-options__title">{words.colors}</legend>
           <div className="card-options__colors">
             <CustomColorPicker
-              text="Text"
+              codeLabel={words.colorCode}
+              text={words.textColor}
               handleChange={handleCardTextColorChange}
               color={cardTextColor}
             />
             <CustomColorPicker
-              text="Card"
+              codeLabel={words.colorCode}
+              text={words.cardColor}
               handleChange={handleCardColorChange}
               color={cardBackgroundColor}
             />
             <CustomColorPicker
-              text="Squares"
+              codeLabel={words.colorCode}
+              text={words.squareColor}
               handleChange={handleGridBackgroundColorChange}
               color={gridBackgroundColor}
             />
             <CustomColorPicker
-              text="Lines"
+              codeLabel={words.colorCode}
+              text={words.lineColor}
               handleChange={handleGridBorderColorChange}
               color={gridBorderColor}
             />
           </div>
         </fieldset>
         <fieldset className="card-options__section">
-          <legend className="card-options__title">Background picture</legend>
+          <legend className="card-options__title">
+            {words.backgroundPicture}
+          </legend>
           <UploadField
             hasImage={hasBackgroundImage}
             onChange={handleBackgroundChange}
             onRemove={handleBackgroundRemove}
+            words={words}
           />
         </fieldset>
         <fieldset className="card-options__section">
-          <legend className="card-options__title">Title</legend>
+          <legend className="card-options__title">{words.title}</legend>
           <InputRow
             values={cardTitle}
             handleInputChange={handleCardTitleChange}
+            label={words.titleLetter}
           />
         </fieldset>
         <Switch
           checked={hasEmptySpace}
-          label="Free space in the middle"
+          label={words.freeSpace}
           onChange={handleEmptySpaceChange}
         />
       </div>
       <div className="card-options__group card-options__group--actions">
         <Button onClick={() => window.print()} variant="primary">
-          Print {cardCount} cards
+          {words.print(cardCount)}
         </Button>
         <Button onClick={handleReset} variant="text">
-          Reset design
+          {words.reset}
         </Button>
       </div>
     </div>

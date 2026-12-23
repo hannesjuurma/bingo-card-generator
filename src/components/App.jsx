@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Header from "./Header";
 import Preview from "./Preview";
 import CardOptions from "./CardOptions";
 import { generateCards } from "../utils/bingoNumbers";
-import { useSessionState } from "../utils/useSessionState";
+import { useLocalState, useSessionState } from "../utils/useStoredState";
+import { WORDS } from "../utils/words";
 
 import "./App.css";
 
@@ -14,6 +15,7 @@ const DEFAULT_TITLE = ["B", "I", "N", "G", "O"];
 const DEFAULT_CARDS_PER_PAGE = 6;
 
 function App() {
+  const [language, setLanguage] = useLocalState("language", "et");
   const [cardBackgroundColor, setCardBackgroundColor] = useSessionState(
     "cardBackgroundColor",
     WHITE,
@@ -44,6 +46,13 @@ function App() {
   const [cards, setCards] = useSessionState("cards", () =>
     generateCards(DEFAULT_CARDS_PER_PAGE),
   );
+
+  const words = WORDS[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = words.siteTitle;
+  }, [language, words]);
 
   const updateCardCount = (newCount) => {
     const missingCount = Math.max(newCount - cards.length, 0);
@@ -118,8 +127,10 @@ function App() {
   return (
     <div className="app-container">
       <Header
-        title="Bingo card generator"
-        description="Design your cards, print them on A4 and play."
+        title={words.siteTitle}
+        description={words.siteDescription}
+        handleLanguageChange={setLanguage}
+        language={language}
       />
       <CardOptions
         cardCount={cards.length}
@@ -143,6 +154,7 @@ function App() {
         hasBackgroundImage={Boolean(cardBackgroundImage)}
         hasEmptySpace={hasEmptySpace}
         pageCount={pageCount}
+        words={words}
       />
       <Preview
         cardBackgroundColor={cardBackgroundColor}
@@ -156,6 +168,7 @@ function App() {
         handleNewNumbers={updateAllNumbers}
         hasEmptySpace={hasEmptySpace}
         pageCount={pageCount}
+        words={words}
       />
     </div>
   );

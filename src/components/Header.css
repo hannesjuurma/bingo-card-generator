@@ -3,6 +3,18 @@
   padding: 32px 16px 24px;
 }
 
+.header__languages {
+  width: 104px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+.header__languages .button-group__button {
+  height: 40px;
+  font-size: 16px;
+  text-transform: inherit;
+}
+
 .header__title {
   font-size: 34px;
   font-weight: 800;
@@ -21,7 +33,7 @@
   }
 
   .header__title {
-    font-size: 42px;
+    font-size: 40px;
   }
 
   .header__description {

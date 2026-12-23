@@ -56,7 +56,7 @@ const ColorCodeInput = ({ color, handleChange, label }) => {
   );
 };
 
-const CustomColorPicker = ({ color, handleChange, text }) => {
+const CustomColorPicker = ({ codeLabel, color, handleChange, text }) => {
   const [displayColorPicker, setDisplayColorPicker] = useState(false);
 
   const handleClick = () => {
@@ -88,7 +88,7 @@ const CustomColorPicker = ({ color, handleChange, text }) => {
             <ColorCodeInput
               color={color}
               handleChange={handleChange}
-              label={`${text} code`}
+              label={codeLabel}
             />
           </div>
         </div>

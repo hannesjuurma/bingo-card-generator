@@ -3,31 +3,13 @@
   align-items: center;
 }
 
-.upload__input {
-  min-width: 0;
-  max-width: 100%;
-  field-sizing: content;
+.upload__name {
+  overflow: hidden;
+  margin-left: 12px;
   font-size: 17px;
   line-height: 1.5;
-  cursor: pointer;
-}
-
-.upload__input::file-selector-button {
-  margin: 0 12px 0 0;
-  height: 48px;
-  padding: 0 16px;
-  border: none;
-  border-radius: 6px;
-  background: var(--color-mint);
-  color: var(--color-ink);
-  font-family: inherit;
-  font-size: 17px;
-  cursor: pointer;
-  transition: background 150ms ease-in;
-}
-
-.upload__input:hover::file-selector-button {
-  background: var(--color-mint-dark);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .upload__remove {

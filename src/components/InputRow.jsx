@@ -1,12 +1,12 @@
 import "./InputRow.css";
 
-const InputRow = ({ values, handleInputChange }) => {
+const InputRow = ({ handleInputChange, label, values }) => {
   return (
     <div className="input-row">
       {values.map((value, index) => {
         return (
           <input
-            aria-label={`Title letter ${index + 1}`}
+            aria-label={`${label} ${index + 1}`}
             className="input-row__input"
             type="text"
             maxLength="1"
