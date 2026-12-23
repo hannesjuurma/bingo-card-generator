@@ -1,26 +1,26 @@
 .input-row {
-	display: flex;
-	align-items: center;
+  display: flex;
+  align-items: center;
 }
 
 .input-row__input {
-	width: 24px;
-	height: 24px;
-	border: 2px solid transparent;
-	border-radius: 4px;
-	font-size: 14px;
-	font-weight: 700;
-	background-color: #d9d9d9;
-	text-align: center;
-	transition: border-color 150ms ease-out;
+  width: 24px;
+  height: 24px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  background-color: #d9d9d9;
+  text-align: center;
+  transition: border-color 150ms ease-out;
 }
 
 .input-row__input:hover,
 .input-row__input:focus {
-	outline: none;
-	border-color: rgba(0, 0, 0, 0.4);
+  outline: none;
+  border-color: rgba(0, 0, 0, 0.4);
 }
 
 .input-row__input + .input-row__input {
-	margin-left: 24px;
+  margin-left: 24px;
 }
