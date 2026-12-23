@@ -12,12 +12,14 @@ const CardOptions = ({
   gridBackgroundColor,
   gridBorderColor,
   handleBackgroundChange,
+  handleBackgroundRemove,
   handleCardColorChange,
   handleCardTitleChange,
   handleCardTextColorChange,
   handleEmptySpaceChange,
   handleGridBackgroundColorChange,
   handleGridBorderColorChange,
+  hasBackgroundImage,
   hasEmptySpace,
 }) => {
   return (
@@ -47,7 +49,11 @@ const CardOptions = ({
             color={cardBackgroundColor}
           />
           <div className="card-options__separator">or</div>
-          <UploadField onChange={handleBackgroundChange} />
+          <UploadField
+            hasImage={hasBackgroundImage}
+            onChange={handleBackgroundChange}
+            onRemove={handleBackgroundRemove}
+          />
         </div>
       </fieldset>
       <fieldset className="card-options__section">

@@ -65,8 +65,14 @@ function App() {
 
   const updateCardBackgroundImage = (e) => {
     if (e.target.files && e.target.files[0]) {
+      URL.revokeObjectURL(cardBackgroundImage);
       setCardBackgroundImage(URL.createObjectURL(e.target.files[0]));
     }
+  };
+
+  const removeCardBackgroundImage = () => {
+    URL.revokeObjectURL(cardBackgroundImage);
+    setCardBackgroundImage(false);
   };
 
   return (
@@ -82,12 +88,14 @@ function App() {
         gridBackgroundColor={gridBackgroundColor}
         gridBorderColor={gridBorderColor}
         handleBackgroundChange={updateCardBackgroundImage}
+        handleBackgroundRemove={removeCardBackgroundImage}
         handleCardColorChange={updateCardBackgroundColor}
         handleCardTitleChange={updateCardTitle}
         handleCardTextColorChange={updateCardTextColor}
         handleEmptySpaceChange={toggleEmptySpace}
         handleGridBackgroundColorChange={updateGridBackgroundColor}
         handleGridBorderColorChange={updateGridBorderColor}
+        hasBackgroundImage={Boolean(cardBackgroundImage)}
         hasEmptySpace={hasEmptySpace}
       />
       <Preview

@@ -1,5 +1,13 @@
-.upload__input {
+.upload-field {
+  display: flex;
+  align-items: center;
   max-width: 250px;
+}
+
+.upload__input {
+  min-width: 0;
+  max-width: 100%;
+  field-sizing: content;
   font-family: "Roboto", "Helvetica", "Arial", sans-serif;
   font-size: 16px;
   line-height: 1.5;
@@ -25,4 +33,23 @@
 
 .upload__input:active::file-selector-button {
   background: #292929;
+}
+
+.upload__remove {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #000000;
+  cursor: pointer;
+  transition: background 150ms ease-in;
+}
+
+.upload__remove:hover {
+  background: rgba(0, 0, 0, 0.1);
 }
