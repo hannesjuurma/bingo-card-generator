@@ -27,7 +27,7 @@ const minMaxMap = [
   },
 ];
 
-export const generateBingoNumbers = () => {
+const generateBingoNumbers = () => {
   let numberArr = [];
 
   for (let i = 0; i < 5; i++) {
@@ -47,3 +47,6 @@ export const generateBingoNumbers = () => {
 
   return numberArr;
 };
+
+export const generateCards = (count) =>
+  [...Array(count)].map(() => generateBingoNumbers());

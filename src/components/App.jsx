@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "./Header";
 import Preview from "./Preview";
 import CardOptions from "./CardOptions";
+import { generateCards } from "../utils/bingoNumbers";
 
 import "./App.css";
 
@@ -34,6 +35,29 @@ function App() {
   const [cardBackgroundImage, setCardBackgroundImage] = useState(false);
   const [cardTitle, setCardTitle] = useState(["B", "I", "N", "G", "O"]);
   const [hasEmptySpace, setHasEmptySpace] = useState(false);
+  const [cardsPerPage, setCardsPerPage] = useState(6);
+  const [pageCount, setPageCount] = useState(1);
+  const [cards, setCards] = useState(() => generateCards(6));
+
+  const updateCardCount = (newCount) => {
+    const missingCount = Math.max(newCount - cards.length, 0);
+
+    setCards([...cards.slice(0, newCount), ...generateCards(missingCount)]);
+  };
+
+  const updateCardsPerPage = (newCardsPerPage) => {
+    setCardsPerPage(newCardsPerPage);
+    updateCardCount(newCardsPerPage * pageCount);
+  };
+
+  const updatePageCount = (newPageCount) => {
+    setPageCount(newPageCount);
+    updateCardCount(cardsPerPage * newPageCount);
+  };
+
+  const updateAllNumbers = () => {
+    setCards(generateCards(cards.length));
+  };
 
   const toggleEmptySpace = () => {
     setHasEmptySpace(!hasEmptySpace);
@@ -82,6 +106,8 @@ function App() {
         description="Design your cards, print them on A4 and play."
       />
       <CardOptions
+        cardCount={cards.length}
+        cardsPerPage={cardsPerPage}
         cardTitle={cardTitle}
         cardBackgroundColor={cardBackgroundColor}
         cardTextColor={cardTextColor}
@@ -90,22 +116,29 @@ function App() {
         handleBackgroundChange={updateCardBackgroundImage}
         handleBackgroundRemove={removeCardBackgroundImage}
         handleCardColorChange={updateCardBackgroundColor}
+        handleCardsPerPageChange={updateCardsPerPage}
         handleCardTitleChange={updateCardTitle}
         handleCardTextColorChange={updateCardTextColor}
         handleEmptySpaceChange={toggleEmptySpace}
         handleGridBackgroundColorChange={updateGridBackgroundColor}
         handleGridBorderColorChange={updateGridBorderColor}
+        handlePageCountChange={updatePageCount}
         hasBackgroundImage={Boolean(cardBackgroundImage)}
         hasEmptySpace={hasEmptySpace}
+        pageCount={pageCount}
       />
       <Preview
         cardBackgroundColor={cardBackgroundColor}
         cardBackgroundImage={cardBackgroundImage}
+        cards={cards}
+        cardsPerPage={cardsPerPage}
         cardTextColor={cardTextColor}
         cardTitle={cardTitle}
         gridBackgroundColor={gridBackgroundColor}
         gridBorderColor={gridBorderColor}
+        handleNewNumbers={updateAllNumbers}
         hasEmptySpace={hasEmptySpace}
+        pageCount={pageCount}
       />
     </div>
   );

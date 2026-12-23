@@ -162,7 +162,7 @@ body {
 button,
 input {
   font-family: inherit;
-  color: inherit;
+  color: var(--color-ink);
 }
 
 code {

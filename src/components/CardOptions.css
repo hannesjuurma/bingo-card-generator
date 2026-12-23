@@ -16,6 +16,16 @@
   font-weight: 700;
 }
 
+.card-options__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-options__row .card-options__title {
+  margin-bottom: 0;
+}
+
 .card-options__colors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

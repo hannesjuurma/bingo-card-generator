@@ -1,12 +1,20 @@
 import Button from "./Button";
+import ButtonGroup from "./ButtonGroup";
 import CustomColorPicker from "./CustomColorPicker";
 import InputRow from "./InputRow";
+import Stepper from "./Stepper";
 import Switch from "./Switch";
 import UploadField from "./UploadField";
+import { pageLayouts } from "../utils/pageLayouts";
 
 import "./CardOptions.css";
 
+const CARDS_PER_PAGE_OPTIONS = Object.keys(pageLayouts).map(Number);
+const MAX_PAGES = 20;
+
 const CardOptions = ({
+  cardCount,
+  cardsPerPage,
   cardTitle,
   cardBackgroundColor,
   cardTextColor,
@@ -15,16 +23,39 @@ const CardOptions = ({
   handleBackgroundChange,
   handleBackgroundRemove,
   handleCardColorChange,
+  handleCardsPerPageChange,
   handleCardTitleChange,
   handleCardTextColorChange,
   handleEmptySpaceChange,
   handleGridBackgroundColorChange,
   handleGridBorderColorChange,
+  handlePageCountChange,
   hasBackgroundImage,
   hasEmptySpace,
+  pageCount,
 }) => {
   return (
     <div className="card-options">
+      <fieldset className="card-options__section">
+        <legend className="card-options__title">Cards per page</legend>
+        <ButtonGroup
+          onChange={handleCardsPerPageChange}
+          options={CARDS_PER_PAGE_OPTIONS}
+          value={cardsPerPage}
+        />
+      </fieldset>
+      <div className="card-options__row">
+        <span className="card-options__title">Pages</span>
+        <Stepper
+          icons={["−", "+"]}
+          labels={["One page less", "One page more"]}
+          max={MAX_PAGES}
+          onChange={handlePageCountChange}
+          value={pageCount}
+        >
+          {pageCount}
+        </Stepper>
+      </div>
       <fieldset className="card-options__section">
         <legend className="card-options__title">Colors</legend>
         <div className="card-options__colors">
@@ -71,7 +102,7 @@ const CardOptions = ({
         onChange={handleEmptySpaceChange}
       />
       <Button onClick={() => window.print()} variant="primary">
-        Print cards
+        Print {cardCount} cards
       </Button>
     </div>
   );

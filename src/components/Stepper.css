@@ -1,0 +1,32 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stepper__button {
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-mint);
+  font-size: 24px;
+  cursor: pointer;
+  transition: background-color 150ms ease-in-out;
+}
+
+.stepper__button:hover {
+  background: var(--color-mint-dark);
+}
+
+.stepper__button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.stepper__value {
+  min-width: 28px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
